@@ -1,6 +1,7 @@
 # Roadmap and progress
 
-As of 2026-12-08. This is a learning tracker, not a feature-delivery checklist.
+As of 2026-12-30. This is a learning tracker, not a feature-delivery checklist.
+Read [HANDOFF.md](HANDOFF.md) for the portable continuation context.
 
 ## Status definitions
 
@@ -96,7 +97,14 @@ For each completed exercise, record commands, expected versus actual output,
 source revision, and persistent evidence. Author benchmarks do not check these
 boxes.
 
-## Next discussion: module 01
+## Next discussion: module 02 cleanup horizons
+
+We stopped at HOT pruning: redirect roots, heap-only intermediate slots, and
+DEAD roots awaiting index cleanup. Next explain how active snapshots,
+transactions, and slots determine whether an old version is removable, then
+connect pruning to VACUUM and freezing. Adapt the order to questions.
+
+## Module 01 discussion reference
 
 Use a simple table with a primary key and one non-key column. Follow:
 
@@ -139,3 +147,22 @@ Next discussion:
 Created the structured course after patch-driven discussions. Modules are Partial
 or Pending rather than completed. Next: module 01; select a released baseline
 before the code trace or experiments.
+
+### 2026-12-09 through 2026-12-21; handoff prepared 2026-12-30
+
+Discussed module 01's INSERT-to-durable-feedback path and crash/restart progress.
+Module 02 expanded into snapshots, command IDs, pg_xact layout, isolation, SSI,
+update conflicts, HOT chains, and pruning. Modules 03-06 and 09-11 were also
+partially covered. Detailed explanations and source functions are in HANDOFF.md.
+
+Source reads used development commit
+`ad33a140c76f53d66f37330edfa47c5d96e2d6ce`, unchanged by documentation commit
+`ba99791b99f6b8d5bb25eb88d3f9f15d5bb3fa18`. A released lab baseline has not
+been selected. No new course exercises ran; all module statuses remain Partial
+or Pending and all exercise checkboxes remain unchecked.
+
+Corrections retained: received feedback is not a WAL file-write guarantee;
+ExecSimpleRelationInsert is replication-oriented but index/storage routines are
+shared; successful children are not discarded as "uncommitted"; SIREAD edges
+describe serial ordering, not operation time; HOT flags eliminate the need to
+search indexes for direct references to heap-only children.

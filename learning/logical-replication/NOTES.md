@@ -4,6 +4,10 @@ These notes summarize discussion through 2026-12-08. They are not exhaustive.
 Proposal-specific behavior is identified in PATCHES.md. Confirm the selected
 PostgreSQL version before using a detail operationally.
 
+The continuation through 2026-12-21 is preserved in [HANDOFF.md](HANDOFF.md):
+the full INSERT pipeline, WAL durability/restart, MVCC, isolation and SSI,
+pg_xact, and HOT pruning. Start there when resuming the course.
+
 ## 1. Three separate kinds of protection
 
 | Mechanism | What it preserves |

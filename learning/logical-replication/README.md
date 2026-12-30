@@ -1,6 +1,6 @@
 # PostgreSQL logical replication learning notebook
 
-Last updated: 2026-12-08.
+Last updated: 2026-12-30.
 
 This notebook preserves the learning plan, discussion progress, corrected
 explanations, and public references from our logical replication study. It is
@@ -11,6 +11,7 @@ or a proposal to upstream these notes.
 
 | Document | Purpose |
 |---|---|
+| [Portable handoff](HANDOFF.md) | Start on another machine: clone commands, resume prompt, current checkpoint, detailed learning context, and source map. |
 | [Roadmap and progress](ROADMAP.md) | Twenty ordered topics, completion criteria, planned exercises, and the next discussion. |
 | [Technical notes](NOTES.md) | Explanations worth retaining, especially distinctions that caused confusion. |
 | [Patch reading log](PATCHES.md) | Which proposals we discussed, their exact revisions, sources, and unresolved questions. |
@@ -25,14 +26,18 @@ or a proposal to upstream these notes.
 - A separate parallel-apply v28 investigation produced runtime evidence. Other
   proposals were discussed and inspected, not independently reproduced unless
   explicitly stated.
-- The new twenty-topic course has not started. The next lesson is **one
-  ordinary INSERT from publisher SQL through subscriber durable acknowledgement**.
+- The ordinary INSERT pipeline has been discussed end to end. Module 02 is in
+  progress through MVCC, snapshots, isolation, SSI, transaction-status storage,
+  and HOT pruning. No course labs have been executed.
+- Last topic: a fully removable HOT chain leaves a DEAD root until index cleanup
+  permits slot reuse. Next: **how cleanup horizons determine which old versions
+  are safe to remove**. See HANDOFF.md for the complete continuation context.
 
 ## Resume in a future conversation
 
 Use this prompt:
 
-> Read README.md, ROADMAP.md, NOTES.md, and PATCHES.md in the
+> Read HANDOFF.md first, then README.md, ROADMAP.md, NOTES.md, and PATCHES.md in the
 > [learning notebook](https://github.com/maheshk114/postgres/tree/docs/logical-replication-learning/learning/logical-replication)
 > on maheshk114/postgres branch docs/logical-replication-learning (or master after
 > the learning PR is merged). Continue from the current checkpoint.
@@ -44,7 +49,8 @@ Use this prompt:
 ## Evidence and version rules
 
 1. Select and record a released PostgreSQL version and exact source commit
-   before the first hands-on lesson. That baseline is still pending.
+   before the first hands-on experiment. That released baseline is still pending;
+   HANDOFF.md records the development-source revision used for discussion.
 2. The fork's `master`, a published patch, and our patched review branch are
    different source trees. Never assume a feature is present just because it
    appears in this notebook.
